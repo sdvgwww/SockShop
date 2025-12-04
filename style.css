@@ -1,0 +1,657 @@
+/* CSS-переменные */
+:root {
+    --primary-color: #8A2BE2; /* Ultra Violet */
+    --secondary-color: #6A1B9A; /* Darker Ultra Violet for hover */
+    --accent-color: #FF6F61; /* Vibrant Coral */
+    --text-color: #333;
+    --light-text-color: #666;
+    --background-color: #f8f8f8;
+    --white-color: #fff;
+    --border-color: #ddd;
+    --main-font: 'Montserrat', sans-serif;
+    --secondary-font: 'Open Sans', sans-serif;
+    --heading-font-size-large: 3.5em; /* Используется в hero */
+    --heading-font-size-medium: 2.2em;
+    --heading-font-size-small: 1.5em;
+    --paragraph-font-size: 1.1em;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Общие стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--secondary-font);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+    min-height: 100vh; /* Для sticky footer, если нужен */
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--main-font);
+    color: var(--text-color);
+    margin-bottom: 0.8em;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: var(--heading-font-size-large);
+    line-height: 1.1;
+    color: var(--white-color); /* Специально для Hero Section */
+}
+
+h2 {
+    font-size: var(--heading-font-size-medium);
+    text-align: center;
+    margin-bottom: 1.5em;
+    position: relative;
+}
+
+/* ::before для декоративной линии под заголовками H2 */
+h2::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: var(--heading-font-size-small);
+}
+
+p {
+    font-size: var(--paragraph-font-size);
+    margin-bottom: 1em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-family: var(--main-font);
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.primary-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Анимация для кнопок в корзину */
+.add-to-cart {
+    background-color: var(--accent-color);
+    color: var(--white-color);
+    padding: 10px 20px;
+    font-size: 0.9em;
+}
+
+.add-to-cart:hover {
+    background-color: darken(var(--accent-color), 10%); /* Простой способ затемнить цвет */
+    transform: translateY(-2px) scale(1.02);
+}
+
+
+/* Header */
+.header {
+    background-color: var(--white-color);
+    padding: 15px 0;
+    box-shadow: var(--box-shadow);
+    position: sticky; /* position: sticky для шапки */
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex; /* Flexbox для шапки */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--main-font);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.main-nav ul {
+    display: flex; /* Flexbox для навигации */
+    gap: 25px;
+}
+
+.main-nav a {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 1.05em;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Pseudo-element ::after для подчеркивания навигации при hover/focus */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease-out;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus::after { /* :focus для доступности */
+    width: 100%;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: var(--primary-color);
+}
+
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary-color) !important; /* переопределяем, чтобы акцентировать */
+}
+
+.cart-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+.cart-count {
+    background-color: var(--accent-color);
+    color: var(--white-color);
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x800/6A1B9A/FFFFFF?text=Sock+Shop+Hero') no-repeat center center/cover;
+    color: var(--white-color);
+    text-align: center;
+    padding: 150px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    margin-bottom: 20px;
+    /* Анимация для заголовка */
+    animation: fadeInDown 1s ease-out forwards;
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.hero-content .btn {
+    animation: zoomIn 1.4s ease-out forwards;
+}
+
+/* @keyframes для анимаций */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+
+/* Categories Section (Grid) */
+.categories-section {
+    padding: 80px 0;
+    background-color: var(--white-color);
+}
+
+.category-grid {
+    display: grid; /* Grid для категорий */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.category-card {
+    background-color: var(--white-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    padding-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color); /* чтобы текст был виден на карточке */
+    position: relative; /* Для ::after */
+}
+
+.category-card::after { /* ::after для эффекта рамки при наведении */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+    pointer-events: none; /* чтобы не блокировал клики */
+}
+
+.category-card:hover::after {
+    border-color: var(--primary-color);
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.category-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-card h3 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.category-card p {
+    font-size: 0.95em;
+    color: var(--light-text-color);
+    padding: 0 15px;
+}
+
+
+/* Products Section (Grid & Relative/Absolute) */
+.products-section {
+    padding: 80px 0;
+}
+
+.product-grid {
+    display: grid; /* Grid для продуктов */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.product-card {
+    background-color: var(--white-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* position: relative для карточки */
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.product-card h3 {
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.product-card .price {
+    font-family: var(--main-font);
+    font-weight: 700;
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.sale-badge { /* position: absolute для бейджа SALE */
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--accent-color);
+    color: var(--white-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: 700;
+    z-index: 10;
+    animation: pulse 1.5s infinite alternate; /* Анимация для бейджа */
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.05); opacity: 1; }
+}
+
+/* Newsletter Section (Form Styling) */
+.newsletter-section {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.newsletter-section h2 {
+    color: var(--white-color);
+}
+
+.newsletter-section h2::before {
+    background-color: var(--accent-color); /* Другой цвет линии для темного фона */
+}
+
+.newsletter-section p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.newsletter-form {
+    display: flex; /* Flexbox для формы */
+    justify-content: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-form input[type="email"] {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border-radius: 5px;
+    border: 2px solid transparent; /* Для эффекта фокуса */
+    font-size: 1em;
+    font-family: var(--secondary-font);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Стилизация плейсхолдера */
+.newsletter-form input::placeholder {
+    color: #bbb;
+    opacity: 1; /* Для Safari/Firefox */
+}
+
+/* Стилизация при фокусе */
+.newsletter-form input[type="email"]:focus { /* :focus для полей формы */
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(var(--accent-color), 0.3);
+}
+
+/* Стилизация кнопки формы (уже есть .primary-btn, но можно добавить специфичные) */
+.newsletter-form .primary-btn {
+    min-width: 150px; /* Чтобы кнопка не была слишком маленькой */
+}
+
+/* Footer (Flexbox) */
+.footer {
+    background-color: #222;
+    color: var(--white-color);
+    padding: 50px 0 20px;
+    margin-top: auto; /* Для sticky footer */
+}
+
+.footer-content {
+    display: flex; /* Flexbox для блоков футера */
+    justify-content: space-between;
+    flex-wrap: wrap; /* Для адаптивности */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-block {
+    flex: 1;
+    min-width: 200px; /* Минимальная ширина для каждого блока */
+}
+
+.footer-block h4 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+.footer-block ul li {
+    margin-bottom: 10px;
+}
+
+.footer-block a {
+    color: var(--white-color);
+    opacity: 0.8;
+    font-size: 0.95em;
+}
+
+.footer-block a:hover {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.footer-block p {
+    font-size: 0.95em;
+    opacity: 0.8;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+
+/* АДАПТИВНАЯ ВЕРСТКА */
+
+/* Первый брейкпоинт: для планшетов и экранов до 992px */
+@media (max-width: 992px) {
+    .main-nav ul {
+        gap: 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8em; /* Использование CSS переменной */
+    }
+
+    .hero-content p {
+        font-size: 1.1em;
+    }
+
+    .category-grid,
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 2 или 3 колонки */
+    }
+
+    .footer-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-block {
+        flex: unset; /* Отменить flex-grow */
+        width: 45%; /* По 2 блока в ряд */
+    }
+}
+
+/* Второй брейкпоинт: для мобильных устройств и экранов до 768px */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 10px;
+    }
+
+    .hero-section {
+        padding: 100px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .category-grid,
+    .product-grid {
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .newsletter-form input[type="email"] {
+        width: 100%; /* Занять всю ширину */
+        max-width: 350px; /* Ограничить, чтобы не растягивался сильно */
+    }
+
+    .newsletter-form .btn {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-block {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Дополнительный брейкпоинт для очень маленьких экранов */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-section {
+        padding: 80px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8em;
+    }
+
+    .hero-content p {
+        font-size: 0.9em;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .logo {
+        font-size: 1.5em;
+    }
+
+    .main-nav ul {
+        gap: 8px;
+    }
+
+    .main-nav a {
+        font-size: 0.9em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+}
